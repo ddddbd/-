@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="App">
+      <UniqueIdentifier>{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Widget">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Widget\include">
+      <UniqueIdentifier>{11111111-1111-1111-1111-111111111111}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Widget\src">
+      <UniqueIdentifier>{22222222-2222-2222-2222-222222222222}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="data">
+      <UniqueIdentifier>{33333333-3333-3333-3333-333333333333}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="data\include">
+      <UniqueIdentifier>{44444444-4444-4444-4444-444444444444}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="data\src">
+      <UniqueIdentifier>{55555555-5555-5555-5555-555555555555}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ThirdParty">
+      <UniqueIdentifier>{66666666-6666-6666-6666-666666666666}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp">
+      <Filter>App</Filter>
+    </ClCompile>
+    <ClCompile Include="Widget\src\mainwindow.cpp">
+      <Filter>Widget\src</Filter>
+    </ClCompile>
+    <ClCompile Include="Widget\src\videopanel.cpp">
+      <Filter>Widget\src</Filter>
+    </ClCompile>
+    <ClCompile Include="data\src\hikencoderclient.cpp">
+      <Filter>data\src</Filter>
+    </ClCompile>
+    <ClCompile Include="data\src\hikencoderclientold.cpp">
+      <Filter>data\src</Filter>
+    </ClCompile>
+    <ClCompile Include="data\src\streamdecodechannel.cpp">
+      <Filter>data\src</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="Widget\include\mainwindow.h">
+      <Filter>Widget\include</Filter>
+    </QtMoc>
+    <QtMoc Include="Widget\include\videopanel.h">
+      <Filter>Widget\include</Filter>
+    </QtMoc>
+    <ClInclude Include="data\include\iencoderclient.h">
+      <Filter>data\include</Filter>
+    </ClInclude>
+    <ClInclude Include="data\include\hikencoderclient.h">
+      <Filter>data\include</Filter>
+    </ClInclude>
+    <ClInclude Include="data\include\hikencoderclientold.h">
+      <Filter>data\include</Filter>
+    </ClInclude>
+    <ClInclude Include="data\include\streamdecodechannel.h">
+      <Filter>data\include</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ThirdParty\HCNetSDK.props">
+      <Filter>ThirdParty</Filter>
+    </None>
+    <None Include="ThirdParty\OpenCV.props">
+      <Filter>ThirdParty</Filter>
+    </None>
+  </ItemGroup>
+</Project>

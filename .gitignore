@@ -1,0 +1,42 @@
+# Visual Studio / Qt 编译产物（只忽略仓库根目录，不要误伤 ThirdParty/OpenCV/x64）
+.vs/
+/x64/
+/debug/
+/release/
+*.user
+*.suo
+*.sdf
+*.opensdf
+*.vcxproj.user
+*.pdb
+*.ilk
+*.exp
+*.obj
+*.o
+*.idb
+*.ipch
+*.tlog
+*.log
+*.recipe
+ipch/
+
+# Qt 自动生成
+moc_*.cpp
+ui_*.h
+qrc_*.cpp
+Makefile*
+object_script.*
+.qmake.stash
+*.qtvscr
+
+# 安装包输出（脚本 EncoderUI.iss 保留）
+InstallPackage/*.exe
+
+# 海康 HCNetSDK 需自行安装，不入库
+ThirdParty/HCNetSDK/**
+!ThirdParty/HCNetSDK/README.md
+
+# OpenCV Debug 运行库超过 GitHub 100MB 单文件限制
+ThirdParty/OpenCV/**/*d.dll
+ThirdParty/OpenCV/**/*d.lib
+ThirdParty/OpenCV/**/*.pdb

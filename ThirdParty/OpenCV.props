@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- Project-local OpenCV 4.10.0 under ThirdParty\OpenCV -->
+  <PropertyGroup>
+    <OpenCVDir Condition="'$(OpenCVDir)'==''">$(ProjectDir)ThirdParty\OpenCV</OpenCVDir>
+    <OpenCVWorldVersion Condition="'$(OpenCVWorldVersion)'==''">4100</OpenCVWorldVersion>
+    <OpenCVLibDir Condition="'$(OpenCVLibDir)'==''">$(OpenCVDir)\x64\vc16\lib</OpenCVLibDir>
+    <OpenCVBinDir Condition="'$(OpenCVBinDir)'==''">$(OpenCVDir)\x64\vc16\bin</OpenCVBinDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(OpenCVDir)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <AdditionalLibraryDirectories>$(OpenCVLibDir);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Link>
+      <AdditionalDependencies>opencv_world$(OpenCVWorldVersion)d.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Link>
+      <AdditionalDependencies>opencv_world$(OpenCVWorldVersion).lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <Target Name="CopyOpenCVRuntime" AfterTargets="Build" Condition="Exists('$(OpenCVBinDir)')">
+    <ItemGroup Condition="'$(Configuration)'=='Debug'">
+      <OpenCVDlls Include="$(OpenCVBinDir)\opencv_world$(OpenCVWorldVersion)d.dll" />
+    </ItemGroup>
+    <ItemGroup Condition="'$(Configuration)'!='Debug'">
+      <OpenCVDlls Include="$(OpenCVBinDir)\opencv_world$(OpenCVWorldVersion).dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(OpenCVDlls)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true"
+          Condition="'@(OpenCVDlls)'!='' and Exists('%(OpenCVDlls.Identity)')" />
+  </Target>
+</Project>

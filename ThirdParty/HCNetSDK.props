@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <HCNetSDKRoot>$(ProjectDir)ThirdParty\HCNetSDK</HCNetSDKRoot>
+    <HCNetSDKInclude>$(HCNetSDKRoot)\include</HCNetSDKInclude>
+    <HCNetSDKLib>$(HCNetSDKRoot)\lib</HCNetSDKLib>
+    <HCNetSDKBin>$(HCNetSDKRoot)\bin</HCNetSDKBin>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(HCNetSDKInclude);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <AdditionalLibraryDirectories>$(HCNetSDKLib);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>HCNetSDK.lib;HCCore.lib;PlayCtrl.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <!-- 编译后把 dll / HCNetSDKCom 拷到 exe 同目录 -->
+  <Target Name="CopyHCNetSDKRuntime" AfterTargets="Build">
+    <ItemGroup>
+      <HCNetSDKDlls Include="$(HCNetSDKBin)\*.dll" />
+      <HCNetSDKExtra Include="$(HCNetSDKBin)\LocalXml.zip" Condition="Exists('$(HCNetSDKBin)\LocalXml.zip')" />
+      <HCNetSDKExtra Include="$(HCNetSDKBin)\LocalSensorAdd.dat" Condition="Exists('$(HCNetSDKBin)\LocalSensorAdd.dat')" />
+    </ItemGroup>
+    <Copy SourceFiles="@(HCNetSDKDlls)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(HCNetSDKExtra)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" Condition="'@(HCNetSDKExtra)' != ''" />
+    <MakeDir Directories="$(OutDir)HCNetSDKCom" />
+    <ItemGroup>
+      <HCNetSDKComFiles Include="$(HCNetSDKBin)\HCNetSDKCom\*.*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(HCNetSDKComFiles)" DestinationFolder="$(OutDir)HCNetSDKCom" SkipUnchangedFiles="true" />
+  </Target>
+</Project>
