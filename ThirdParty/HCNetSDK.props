@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
-    <HCNetSDKRoot>$(ProjectDir)ThirdParty\HCNetSDK</HCNetSDKRoot>
+    <HCNetSDKRoot Condition="'$(HCNetSDKRoot)'==''">$(ProjectDir)ThirdParty\HCNetSDK</HCNetSDKRoot>
     <HCNetSDKInclude>$(HCNetSDKRoot)\include</HCNetSDKInclude>
     <HCNetSDKLib>$(HCNetSDKRoot)\lib</HCNetSDKLib>
     <HCNetSDKBin>$(HCNetSDKRoot)\bin</HCNetSDKBin>

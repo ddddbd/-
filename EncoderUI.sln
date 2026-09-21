@@ -4,6 +4,10 @@ VisualStudioVersion = 16.0.35026.282
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "EncoderUI", "EncoderUI.vcxproj", "{B165B04B-0A98-3BF9-B0E6-99B00D96D778}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "EncoderSdk", "EncoderSdk\EncoderSdk.vcxproj", "{C4A8E2D1-7B3F-4A91-9E6C-2D8F1B4A5C70}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "EncoderSdkTest", "EncoderSdk\EncoderSdkTest.vcxproj", "{7F3E9C21-8A4B-4D16-9E70-1C5A8B4D2F90}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -14,6 +18,14 @@ Global
 		{B165B04B-0A98-3BF9-B0E6-99B00D96D778}.Debug|x64.Build.0 = Debug|x64
 		{B165B04B-0A98-3BF9-B0E6-99B00D96D778}.Release|x64.ActiveCfg = Release|x64
 		{B165B04B-0A98-3BF9-B0E6-99B00D96D778}.Release|x64.Build.0 = Release|x64
+		{C4A8E2D1-7B3F-4A91-9E6C-2D8F1B4A5C70}.Debug|x64.ActiveCfg = Debug|x64
+		{C4A8E2D1-7B3F-4A91-9E6C-2D8F1B4A5C70}.Debug|x64.Build.0 = Debug|x64
+		{C4A8E2D1-7B3F-4A91-9E6C-2D8F1B4A5C70}.Release|x64.ActiveCfg = Release|x64
+		{C4A8E2D1-7B3F-4A91-9E6C-2D8F1B4A5C70}.Release|x64.Build.0 = Release|x64
+		{7F3E9C21-8A4B-4D16-9E70-1C5A8B4D2F90}.Debug|x64.ActiveCfg = Debug|x64
+		{7F3E9C21-8A4B-4D16-9E70-1C5A8B4D2F90}.Debug|x64.Build.0 = Debug|x64
+		{7F3E9C21-8A4B-4D16-9E70-1C5A8B4D2F90}.Release|x64.ActiveCfg = Release|x64
+		{7F3E9C21-8A4B-4D16-9E70-1C5A8B4D2F90}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

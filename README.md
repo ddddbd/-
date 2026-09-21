@@ -46,6 +46,23 @@ ThirdParty/HCNetSDK/
 
 未放好 SDK 时工程无法链接、无法运行预览。
 
+## 二次开发接口（EncoderSdk）
+
+给其他程序调用的 C ABI 动态库，不依赖 Qt。工程在 `EncoderSdk/`，和 EncoderUI 在同一个解决方案里。
+
+编 **Release | x64** 后，二次开发需要这些文件：
+
+- `EncoderSdk/EncoderSdk.h`
+- `x64/Release/EncoderSdk.lib`
+- `x64/Release/EncoderSdk.dll`
+- 同目录下的海康运行库（`HCNetSDK.dll`、`HCCore.dll`、`PlayCtrl.dll`、`HCNetSDKCom\`）
+
+调用顺序：`Encoder_Create` → `Encoder_Login` → `Encoder_StartPreview` → `Encoder_CaptureJpeg`（可选）→ `Encoder_StopPreview` → `Encoder_Logout` → `Encoder_Destroy`。
+
+预览窗口由调用方创建，把两个 `HWND` 传给 `Encoder_StartPreview`。返回 `0` 成功，失败用 `Encoder_GetLastError` 取 UTF-8 说明。
+
+最小示例工程：`EncoderSdk/EncoderSdkTest.vcxproj`（控制台测试，不连真实设备也能跑参数校验）。
+
 ## 用 VS2019 编译
 
 1. 按上一节放好海康 SDK
@@ -72,6 +89,7 @@ ThirdParty/HCNetSDK/
 ```
 Widget/          前端（MainWindow、VideoPanel）
 data/            后端（IEncoderClient、新旧结构、解码管道）
+EncoderSdk/      二次开发 DLL（C 接口：登录 / 预览 / 截图）
 ThirdParty/      OpenCV（已入库）；HCNetSDK（需自行安装）
 InstallPackage/  Inno Setup 脚本
 ```
